@@ -1,12 +1,19 @@
 # Rules
 
-Short version: write small updates often, keep your files in your own folder, never commit secrets, and record team decisions here before relying on them.
+Short version: read `CONTEXT.md` first, write small updates often, keep your files in your own folder, never commit secrets, and record team decisions here before relying on them.
+
+## Start here
+
+1. **Read `CONTEXT.md` before any work on the project.** It is the shared summary: what the project is, who is on the team, and what is agreed so far.
+2. **Put that summary at the top of any prompt you give an LLM** — ChatGPT, Claude, Copilot, or any other. Paste the content of `CONTEXT.md` first, then your own request. Without it the model answers from nothing and you spend the time correcting it.
+3. **When you finish work, write your update in `updates/` and update `CONTEXT.md` with whatever changed**: a new decision, a new stage, a change in what is built. Keep the change short; the detail stays in your update file.
 
 ## 1. How to write an update
 
 - One update per person per work session. Not one per team, and not one for the whole week.
 - Copy `updates/TEMPLATE.md` to `updates/YYYY-MM/YYYY-MM-DD-your-name.md`. The month folder is the month the work happened; create a new one when the month changes (for example `updates/2027-01/`).
 - Fill in every field. If a field does not apply, write `—` instead of deleting the line.
+- The **Summary** field at the top is what gets copied into `CONTEXT.md`. Write it for someone who has not read your update: one or two lines, what changed that the whole team should know.
 - Be specific and short. Name the file, the page, the section, the tool. "Worked on the report" is not an update; "wrote section C, chosen components, 2 pages" is.
 - Write it the same day. An update written a week later is worth much less to the team.
 - Never edit someone else's update. Write your own file instead.
@@ -28,7 +35,7 @@ Short version: write small updates often, keep your files in your own folder, ne
 
 ## 4. Decisions
 
-- Any rule, naming choice, tool choice or scope decision the team agrees on is written in this file first, with its date, before anyone relies on it.
+- Any rule, naming choice, tool choice or scope decision the team agrees on is written in this file first, with its date, before anyone relies on it. Then the same decision is summarized in `CONTEXT.md`.
 - Format: `## YYYY-MM-DD — <decision>` followed by one or two lines: what was decided and who agreed.
 - If you disagree with a recorded decision, raise it in the team chat. Do not edit the decision line: add a new dated line that says what it replaces.
 
