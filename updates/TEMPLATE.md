@@ -4,6 +4,10 @@
 **Name:**
 **Area:** (which part of the project this update is about)
 
+## Summary (one or two lines — this is what gets copied into CONTEXT.md)
+
+-
+
 ## What I did
 
 -
