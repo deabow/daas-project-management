@@ -3,7 +3,7 @@
 Read this file before any work on the project, and put it at the top of any prompt you give an LLM.
 When something changes, update this file (see `INSTRUCTIONS.md`, "Start here").
 
-Everything below comes from `docs/trapify-chat-summary.md` — the project-chat summary received 2026-12-18, which is the only official record of the project's state the team has — plus the team roster. That summary is cut off mid-sentence, so the rest of that conversation is missing. Where the summary says "Not recorded", it stays "Not recorded" here. The one line about the current stage is a direct note from Mohamed, dated 19 December 2026, and says so where it appears.
+Everything below comes from `docs/trapify-chat-summary.md` — the project-chat summary received 2026-12-18, which is the only official record of the project's state the team has — plus the team roster. That summary is cut off mid-sentence, so the rest of that conversation is missing. Where the summary says "Not recorded", it stays "Not recorded" here. The one line about the current stage is a direct note from Mohamed, dated 19 December 2026, and says so where it appears. The section on the thesis submission describes the university's own template, which the team must follow; it says nothing about what the project has built.
 
 ## Overview
 
@@ -88,12 +88,21 @@ As the summary uses these terms.
 - **ISF** — the Innovators and Talented Care Fund (صندوق رعاية المبتكرين والنوابغ), the funding proposal the team is preparing.
 - **GRAD I / GRAD II** — the stages the summary names: GRAD I with the thesis report, and a GRAD II demo environment.
 
+## The thesis submission
+
+The GRAD I submission is the university's thesis template: `docs/thesis/07 RST GRAD 1 THESIS TEMPLATE.docx`. Work follows that template's section order.
+
+- `docs/thesis/template-structure.md` — what the template requires, section by section: headings and numbering, the tables and figures each section needs, the word and page guidance, and the formatting the template sets.
+- `docs/thesis/coverage-map.md` — every template section against what this repository already has, what is missing, and what blocks it.
+
+Decided about the submission so far: nothing beyond using the template itself. The deadline, the supervisor's name, the academic program name, the approved chapter map and the academic year are all Not Recorded.
+
 ## Status
 
 Nothing here states what has actually been built. That comes only from the updates in `updates/`.
 
 - What is built: To be filled from updates
-- Current stage: Planning phase — all of the team's work right now is on planning. Stated by Mohamed, 19 December 2026.
+- Current stage: Planning phase — all of the team's work right now is on planning, and the submission it hangs on is the GRAD I thesis written in the university template (`docs/thesis/`). Stated by Mohamed, 19 December 2026.
 - What is next: To be filled from updates
 
 ## Key dates
