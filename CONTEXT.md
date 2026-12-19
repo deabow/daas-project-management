@@ -3,7 +3,7 @@
 Read this file before any work on the project, and put it at the top of any prompt you give an LLM.
 When something changes, update this file (see `INSTRUCTIONS.md`, "Start here").
 
-Everything below comes from `docs/trapify-chat-summary.md` — the project-chat summary received 2026-12-18, which is the only official record of the project's state the team has — plus the team roster. That summary is cut off mid-sentence, so the rest of that conversation is missing. Where the summary says "Not recorded", it stays "Not recorded" here.
+Everything below comes from `docs/trapify-chat-summary.md` — the project-chat summary received 2026-12-18, which is the only official record of the project's state the team has — plus the team roster. That summary is cut off mid-sentence, so the rest of that conversation is missing. Where the summary says "Not recorded", it stays "Not recorded" here. The one line about the current stage is a direct note from Mohamed, dated 19 December 2026, and says so where it appears.
 
 ## Overview
 
@@ -93,7 +93,7 @@ As the summary uses these terms.
 Nothing here states what has actually been built. That comes only from the updates in `updates/`.
 
 - What is built: To be filled from updates
-- Current stage: To be filled from updates
+- Current stage: Planning phase — all of the team's work right now is on planning. Stated by Mohamed, 19 December 2026.
 - What is next: To be filled from updates
 
 ## Key dates
