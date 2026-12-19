@@ -7,6 +7,7 @@ Short version: read `CONTEXT.md` first, write small updates often, keep your fil
 1. **Read `CONTEXT.md` before any work on the project.** It is the shared summary: what the project is, who is on the team, and what is agreed so far.
 2. **Put that summary at the top of any prompt you give an LLM** — ChatGPT, Claude, Copilot, or any other. Paste the content of `CONTEXT.md` first, then your own request. Without it the model answers from nothing and you spend the time correcting it.
 3. **When you finish work, write your update in `updates/` and update `CONTEXT.md` with whatever changed**: a new decision, a new stage, a change in what is built. Keep the change short; the detail stays in your update file.
+4. **Work in the thesis template's order.** The GRAD I submission is the thesis in `docs/thesis/`, and everything the team writes goes into it. Open `docs/thesis/coverage-map.md`, take the section you own, and write it under the template's own headings and numbering. Say in your update which template section you moved.
 
 ## 1. How to write an update
 
