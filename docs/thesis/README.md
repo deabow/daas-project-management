@@ -2,7 +2,7 @@
 
 This folder holds the official GRAD I thesis template and the two documents that turn it into a work plan.
 
-- `07 RST GRAD 1 THESIS TEMPLATE.docx` — the template from Al-Ryada University for Science and Technology, Faculty of Computers and Artificial Intelligence, for Graduation Project I. This is the file the thesis is written in. Keep it unedited as the reference copy.
+- The template itself, "07 RST GRAD 1 THESIS TEMPLATE.docx" (Al-Ryada University for Science and Technology, Faculty of Computers and Artificial Intelligence, Graduation Project I). **It is not in this folder yet** — the file is still with the team and will be added here as the reference copy. Until then, the two documents below are the working description of it.
 - `template-structure.md` — what the template requires, section by section: the headings and their numbering, the tables and figures that must exist, the word and page guidance, and the formatting the template sets.
 - `coverage-map.md` — every template section against what this repository already has, what is missing, and who or what has to supply it.
 
