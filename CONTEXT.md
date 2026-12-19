@@ -90,7 +90,7 @@ As the summary uses these terms.
 
 ## The thesis submission
 
-The GRAD I submission is the university's thesis template: `docs/thesis/07 RST GRAD 1 THESIS TEMPLATE.docx`. Work follows that template's section order.
+The GRAD I submission is the university's thesis template ("07 RST GRAD 1 THESIS TEMPLATE.docx", received 19 December 2026). Work follows that template's section order. The template file itself is not in this repository yet; the two documents below describe it in full.
 
 - `docs/thesis/template-structure.md` — what the template requires, section by section: headings and numbering, the tables and figures each section needs, the word and page guidance, and the formatting the template sets.
 - `docs/thesis/coverage-map.md` — every template section against what this repository already has, what is missing, and what blocks it.
