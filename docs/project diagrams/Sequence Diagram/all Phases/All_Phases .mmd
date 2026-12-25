@@ -1,0 +1,121 @@
+sequenceDiagram
+    autonumber
+
+    actor Attacker as 1. Attacker (SSH)
+
+    box rgb(232, 244, 253) Plane 1: Real-Time Interaction Plane (Sync)
+        participant Edge as 2. Edge Guard & Cache
+        participant Router as 3. Smart Router
+        participant Fast as 4. Fast Path
+        participant AI as 5. AI Path (SLM)
+        participant Guard as 6. Guardrails
+        participant State as 7. Unified State Store
+    end
+
+    box rgb(255, 243, 224) Plane 2: Async Analysis & Triage Plane (Background)
+        participant Stream as 9. Telemetry Log Stream
+        participant Tier1 as 10. Tier-1 Fast Triage
+        participant Lure as 10b. Adaptive Lure Inj.
+        participant Tier2 as 11. Tier-2 Deep Analysis
+        participant SOC as 12. SOC Alerting & Tracking
+    end
+
+    participant Wazuh as Wazuh SIEM
+
+    Note over Attacker,Wazuh: PHASE 1 — Connection & Routine Command (Cache / Fast Path)
+
+    Attacker->>Edge: SSH connect & auth (rate-limit check)
+    Edge->>State: Init session & baseline VFS (vfs_ver=1)
+    State-->>Edge: Session ready (session_id, vfs_ver=1)
+    Attacker->>Edge: Execute routine cmd ("whoami")
+
+    alt Cache Hit (~1ms)
+        Edge->>Edge: Cache lookup (session_id, vfs_ver=1, cmd_hash) -> HIT
+    else Cache Miss -> Smart Routing
+        Edge->>Router: Dispatch cmd (session_id, "whoami", vfs_ver=1)
+        Router->>Fast: Route Routine (~80% traffic)
+        Fast->>State: Read session user & VFS state (vfs_ver=1)
+        State-->>Fast: Return state (user="admin", cwd="/home/admin")
+        Fast-->>Edge: Output "admin" (write-through cache)
+    end
+
+    par Sync Response (<10ms)
+        Edge-->>Attacker: 8. Coherent Response ("admin")
+    and Async Telemetry & Triage (Zero Latency Impact)
+        Edge-)Stream: Emit event (cmd="whoami", route="fast")
+        Stream-)Tier1: Consume telemetry event
+        Tier1->>Tier1: Classify: Trivial Bot/Benign -> Archive & Log
+    end
+
+    Note over Attacker,Wazuh: PHASE 2 — Complex Discovery Command & Dynamic Lure Injection
+
+    Attacker->>Edge: Execute discovery cmd ("find /var -name '*env*'")
+    Edge->>Router: Rate-limit OK, Cache miss -> Dispatch (vfs_ver=1)
+    Router->>AI: Route Complex (~20% traffic) to Local Quantized SLM
+    AI->>State: Fetch VFS snapshot & cmd history (vfs_ver=1)
+    State-->>AI: Return authoritative VFS tree & session context
+    AI->>Guard: Validate SLM draft (prompt-injection & VFS check)
+
+    alt Guardrails Pass
+        Guard-->>Edge: Approved dynamic shell output
+    else Guardrails Block (Injection / Unsafe Output)
+        Guard-->>Edge: Safe fallback error ("find: Permission denied")
+    end
+
+    par Sync Response to Attacker
+        Edge-->>Attacker: 8. Coherent Response (realistic discovery output)
+    and Async Plane 2: Discovery Triage & Dynamic Lure Injection
+        Edge-)Stream: Emit event (cmd="find /var...", route="ai")
+        Stream-)Tier1: Consume telemetry event
+        Tier1->>Lure: Branch: Discovery/Probing (MITRE T1083 / T1552)
+        Note right of Lure: Critical Rule: No loop back to Tier-1
+        Lure->>State: Atomic write (session lock): inject /var/www/app/.env.bak + Canary (vfs_ver->2)
+        State-->>Lure: Commit OK (vfs_ver=2, lock released)
+        Lure->>SOC: Register Canary Token ID + session_id + lure path
+        SOC-->>Lure: Canary tracking armed (201 Created)
+    end
+
+    Note over Attacker,Wazuh: PHASE 3 — Lure Interaction (Trap Triggered & State Coherence)
+
+    Attacker->>Edge: Execute "ls -la /var/www/app"
+    Edge->>Router: Cache miss (vfs_ver=2) -> Dispatch cmd
+    Router->>Fast: Route Routine ("ls") to Fast Path
+    Fast->>State: Read directory /var/www/app (vfs_ver=2)
+    State-->>Fast: Return entries including injected ".env.bak"
+    Fast-->>Edge: Formatted directory listing
+
+    par Sync Response (<10ms)
+        Edge-->>Attacker: 8. Coherent Response (displays .env.bak)
+    and Async Telemetry
+        Edge-)Stream: Emit routine event (cmd="ls -la /var/www/app", vfs_ver=2)
+    end
+
+    Attacker->>Edge: Execute "cat /var/www/app/.env.bak"
+    Edge->>Router: Cache miss -> Dispatch cmd (vfs_ver=2)
+    Router->>Fast: Route Routine ("cat") to Fast Path
+    Fast->>State: Read file /var/www/app/.env.bak (vfs_ver=2)
+    State-->>Fast: Return honeyfile content + lure metadata (canary_id)
+    Fast-->>Edge: Formatted honeyfile credentials
+
+    par Sync Response (<10ms)
+        Edge-->>Attacker: 8. Coherent Response (fake creds + Canary Token)
+    and Async Telemetry (Trap Triggered)
+        Edge-)Stream: Emit lure-access event (cmd="cat .env.bak", is_lure=true, canary_id)
+    end
+
+    Note over Attacker,Wazuh: PHASE 4 — Escalation, Deep Analysis & Wazuh SIEM Alert
+
+    Stream-)Tier1: Consume lure-access telemetry event
+    Tier1->>Tier2: Escalate: High-Risk Threat (MITRE T1552.001 + Lure Access)
+    Tier2->>State: Fetch full session audit log & VFS timeline (session_id)
+    State-->>Tier2: Return ordered session transcript & lure lineage
+    Tier2->>Tier2: Semantic intent analysis & Incident Report generation
+    Tier2->>SOC: Submit Incident Report (session_id, intent, TTPs, canary_id)
+
+    opt Out-of-Band Canary Trigger (Attacker uses stolen token)
+        Attacker-)SOC: External HTTP/DNS Canary callback (canary_id)
+    end
+
+    SOC->>SOC: Correlate Incident Report + Canary Registry + Callback
+    SOC->>Wazuh: Push High-Priority Correlated Alert (Rule Level 12+)
+    Wazuh-->>SOC: Alert ingested & indexed (200 OK)
