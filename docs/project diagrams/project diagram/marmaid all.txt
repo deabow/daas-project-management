@@ -1,0 +1,67 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#FFFFFF", "primaryTextColor": "#0F172A", "lineColor": "#475569", "edgeLabelBackground": "#FFFFFF", "fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "14px"}, "flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 50}}}%%
+flowchart TB
+    subgraph P1 ["PLANE 1: REAL-TIME INTERACTION PLANE (Low-Latency Attacker Shell)"]
+        N1["<b>1. Attacker Connection</b><br/>SSH shell entry to isolated honeypot"]
+        N2["<b>2. Edge Guard & Cache</b><br/>Filters bot flood; 1ms cache hits"]
+        N3["<b>3. Smart Router</b><br/>Splits commands by complexity"]
+        N4["<b>4. Fast Path</b><br/>Instant rule lookup (<10ms, $0 AI cost)"]
+        N5["<b>5. AI Path</b><br/>Dynamic generation via local quantized SLM"]
+        N6["<b>6. Guardrails</b><br/>Blocks prompt injection & malicious code"]
+        N7[("<b>7. Unified State Store</b><br/>Authoritative VFS & user memory | Prevents hallucination")]
+        N8["<b>8. Coherent Response</b><br/>Returned instantly to attacker to sustain interaction"]
+    end
+
+    subgraph P2 ["PLANE 2: ASYNC ANALYSIS & TRIAGE PLANE (Background — Zero Impact on Latency)"]
+        N9["<b>9. Telemetry Log Stream</b><br/>Pipes shell events asynchronously to background"]
+        N10["<b>10. Tier-1 Fast Triage</b><br/>Rapid behavioral classification & MITRE ATT&CK mapping"]
+        N_ARCH["<b>Archive & Log</b><br/>Saves compute; filters noise"]
+        N_LURE["<b>Adaptive Lure Injection</b><br/>Inserts fake files & Canary Tokens"]
+        N11["<b>11. Tier-2 Deep Analysis</b><br/>Semantic intent analysis & incident report"]
+        N12["<b>12. SOC Alerting & Tracking</b><br/>Wazuh SIEM alerts + Canary Token tracking"]
+    end
+
+    %% Plane 1 Connections (Links 0-10)
+    N1 --> N2
+    N2 --> N3
+    N3 -->|"Routine (~80%)"| N4
+    N3 -->|"Complex (~20%)"| N5
+    N4 <--> N7
+    N5 <--> N7
+    N5 --> N6
+    N6 -.->|"Validates State"| N7
+    N4 --> N8
+    N6 --> N8
+    N7 --> N8
+
+    %% Cross-Plane & Plane 2 Connections (Links 11-18)
+    N8 -.->|"Background Event Streaming (Async)"| N9
+    N9 --> N10
+    N10 -->|"Trivial Bot"| N_ARCH
+    N10 -->|"Discovery / Probing"| N_LURE
+    N10 -->|"High-Risk Threat"| N11
+    N11 --> N12
+    N_LURE -.->|"Injects Honeyfiles & Lures into VFS (Atomic Write)"| N7
+    N_LURE -->|"Tracks Canary ID & Session"| N12
+
+    %% Highlight Corrected Cross-Plane Lure Injection Arrow (Link 17)
+    linkStyle 17 stroke:#059669,stroke-width:3px,stroke-dasharray:6 4
+
+    %% Subgraph Styling
+    style P1 fill:#F8FAFC,stroke:#3B82F6,stroke-width:2px,color:#1E3A8A
+    style P2 fill:#F8FAFC,stroke:#10B981,stroke-width:2px,color:#065F46
+
+    %% Node Class Definitions
+    classDef entryNode fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#0F172A
+    classDef responseNode fill:#CCFBF1,stroke:#0D9488,stroke-width:2px,color:#0F172A
+    classDef backendNode fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.8px,color:#0F172A
+    classDef dbNode fill:#DBEAFE,stroke:#1D4ED8,stroke-width:3px,color:#0F172A
+    classDef aiNode fill:#FEF3C7,stroke:#D97706,stroke-width:1.8px,color:#0F172A
+    classDef secNode fill:#D1FAE5,stroke:#059669,stroke-width:1.8px,color:#0F172A
+
+    %% Apply Node Classes
+    class N1 entryNode
+    class N8 responseNode
+    class N2,N3,N4,N_ARCH backendNode
+    class N7 dbNode
+    class N5,N6,N11 aiNode
+    class N9,N10,N_LURE,N12 secNode
